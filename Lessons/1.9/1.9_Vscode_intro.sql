@@ -1,1 +1,0 @@
-select 31 as ans;
