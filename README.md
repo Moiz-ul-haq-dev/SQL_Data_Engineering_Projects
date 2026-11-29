@@ -45,7 +45,7 @@ The project demonstrates how raw data can be extracted, transformed, organized i
 
 **Technologies:** SQL, DuckDB, Google Cloud Storage, VS Code, Git & GitHub
 
-📖 [Explore Project 2 Documentation](./2_DW_Mart_Build/README.md)
+📖 [Explore Project 2 Documentation](./2_WH_Mart_Build/README.md)
 
 ---
 
