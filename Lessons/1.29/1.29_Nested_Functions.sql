@@ -1,9 +1,12 @@
+-- Creates a three-element array directly from a list of skill names.
 select
   ['python',
   'sql',
   'r'] as skills_array;
 
 
+-- Builds the same skill array through a UNION-based CTE and ARRAY_AGG.
+-- The final query selects each array element by its index.
 with
   skills as (
     select
@@ -33,11 +36,13 @@ from
   skills_array;
 
 
+-- Demonstrates creation of a DuckDB-style struct literal.
 select
 {skill: 'python',
   type: 'programming'}as skills;
 
 
+-- Builds a struct with STRUCT_PACK and selects its named fields.
 with
   skills_struct as (
     select
@@ -50,6 +55,7 @@ from
   skills_struct;
 
 
+-- Creates a struct for each row in the skills table.
 with
   skills_table as (
     select
@@ -70,6 +76,7 @@ from
   skills_table;
 
 
+-- Aggregates struct rows into an array and selects individual elements.
 with
   skills_table as (
     select
@@ -98,6 +105,7 @@ from
   skills_struct_array;
 
 
+-- Demonstrates a key-value map and retrieves values by key.
 with
   skills_map as (
     select
@@ -111,6 +119,7 @@ from
   skills_map;
 
 
+-- Extracts JSON objects into structs and aggregates them into an ordered array.
 with
   raw_skills_json as (
     select
@@ -135,6 +144,7 @@ from
   json_each(skills_json) as e;
 
 
+-- Creates a temporary table containing one row per job and an aggregated skill array.
 create
 or replace temp table job_skills_array as
 select
@@ -150,6 +160,7 @@ group by
   all;
 
 
+-- Flattens each job's skill array and calculates the median salary per skill.
 with
   flat_skills as (
     select
@@ -171,6 +182,7 @@ order by
   median_salary desc;
 
 
+-- Creates a temporary table that aggregates structured skill type and skill name values.
 create
 or replace temp table job_skills_array_struct as
 select
@@ -188,6 +200,7 @@ group by
   all;
 
 
+-- UNNESTs the struct array so each skill type and skill name appears on a separate row.
 select
   job_id,
   job_title_short,
@@ -198,6 +211,7 @@ from
   job_skills_array_struct;
 
 
+-- Flattens structured job skills and calculates the median salary for each skill type.
 with
   flat_skills as (
     select
